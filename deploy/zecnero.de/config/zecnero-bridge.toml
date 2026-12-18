@@ -1,0 +1,124 @@
+# zecnero-bridge configuration.
+#
+# Every value below is the default, and a missing key keeps its default, so a
+# file only needs the lines you change. Without any file the bridge runs on
+# these defaults. Full reference: docs/config.md.
+#
+# Point the miner at stratum.listen_addr with `--algo rx/zecnero`. The block
+# pays the miner_address in zecnerod.toml, not anything the miner sends.
+#
+# There is no network setting: the bridge asks zecnerod which network it is on.
+
+[node]
+# zecnerod's JSON-RPC endpoint, which is [rpc] listen_addr in zecnerod.toml.
+# Plain HTTP. Mainnet is 8732, Testnet and Regtest 18732.
+rpc_url = "http://127.0.0.1:8732"
+
+# zecnerod's RPC cookie, <[rpc] cookie_dir>/.cookie. Unset means zecnerod's
+# default: ~/.cache/zebra/.cookie on Linux, ~/Library/Caches/zebra/.cookie on
+# macOS, %LOCALAPPDATA%\zebra\.cookie on Windows. If the file is missing the
+# bridge connects without credentials, for a node with enable_cookie_auth = false.
+cookie_path = "/var/lib/zecnero/.cookie"
+
+# A user name and password instead of the cookie. Both or neither.
+# rpc_user = "user"
+# rpc_password = "password"
+
+# Refuse a node that is not on this network: "Mainnet", "Testnet" or
+# "Regtest". Unset means use the node's network.
+# network = "Testnet"
+
+# Seconds to wait for an ordinary RPC call.
+timeout_secs = 10
+
+# Seconds to let the node hold a long poll open. The node answers as soon as
+# there is new work, so on a quiet chain it holds the call for a long time.
+long_poll_timeout_secs = 3600
+
+[mining]
+# Pass the node's longpollid back, so it answers as soon as the tip or the
+# mempool changes instead of on a timer.
+long_poll = true
+
+# Seconds between templates with long polling off, and the shortest gap
+# between templates with it on.
+poll_interval_secs = 10
+
+# Seconds to wait after a failed call, or between sync progress checks.
+retry_interval_secs = 5
+
+[stratum]
+# Where miners connect. The bridge has no authentication of its own: every
+# connection that reaches it is served. 127.0.0.1 accepts miners on this
+# machine only. To mine from other machines, bind to this machine's LAN
+# address, or to 0.0.0.0, only behind a firewall that admits just your own
+# machines. Never expose this port to the internet.
+listen_addr = "[::]:3333"
+
+# How many recent jobs to keep, across every connection. Each connection
+# holds an equal part, at least 2. Must be larger than max_connections.
+keep_jobs = 1024
+
+# How many miners may be connected at once.
+max_connections = 256
+
+# How many connections one source address may hold at once, so one address
+# cannot take every slot of max_connections. A home rig runs a few miner
+# processes behind one address.
+max_connections_per_address = 16
+
+# Seconds a connection has to send its login before it is closed. A miner logs
+# in as soon as it connects.
+login_timeout_secs = 30
+
+# Seconds a logged-in connection may send nothing before it is closed. The
+# bridge advertises the keepalive extension, so XMRig sends a keepalived every
+# 60 s; raise this for a miner that does not and mines solo at the network
+# target.
+idle_timeout_secs = 300
+
+# Seconds one write to a miner may take before the connection is closed, so a
+# miner that stops reading cannot hold a connection open forever.
+write_timeout_secs = 30
+
+# How many bad shares (a wrong proof of work, or an unreadable share) one
+# source address may send, across its connections, before it is refused for
+# ban_secs. The count survives reconnecting and lapses ban_secs after the last
+# bad share; an accepted share from the address clears it.
+ban_after_bad_shares = 20
+
+# Seconds a source address is refused after it reaches ban_after_bad_shares.
+ban_secs = 600
+
+# The most nonces one job records before it takes no more. A job is retired
+# when the tip changes, so an honest miner records far fewer even at a low
+# share difficulty.
+max_nonces_per_job = 100000
+
+# Stratum über TLS (seit 18.12.2026), Zertifikat kopiert der Certbot-Hook
+# /etc/letsencrypt/renewal-hooks/deploy/50-zecnero-stratum-tls.sh, die Bridge lädt es selbst neu.
+tls_listen_addr = "[::]:3334"
+tls_cert = "/etc/zecnero/tls/fullchain.pem"
+tls_key = "/etc/zecnero/tls/privkey.pem"
+
+# An easier target to issue jobs at, as a stratum difficulty. A share takes
+# about this many hashes, so one arrives about every share_difficulty /
+# hashrate seconds: 10000 is about 10 s at 1 kH/s. The miner counts these
+# shares as accepted; only shares that also meet the network target are
+# submitted as blocks. Unset means the network target: every share is a block,
+# and a solo miner can show nothing accepted for a long time.
+# share_difficulty = 20000  (im Pool-Modus ungenutzt, Vardiff, seit 17.12.)
+
+[pool]
+enabled = true
+fee_address = "N167AxNRwqUp39KSzJGnXxfwLpahpenjMeX"
+fee_ppm = 0  # Aktion 0 % seit 18.12.2026 (vorher 10000 = 1 %)
+min_payout = 100000
+max_outputs = 200
+window_factor_percent = 200
+refresh_secs = 30
+db_path = "/var/lib/zecnero-pool/pool.sqlite"
+api_listen = "127.0.0.1:8091"
+start_difficulty = 20000
+min_difficulty = 5000
+target_share_secs = 15

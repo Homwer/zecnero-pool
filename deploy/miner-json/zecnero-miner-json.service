@@ -1,0 +1,15 @@
+[Unit]
+Description=miner.json für zecnero.de (offizielle xmrig-zecnero-Version, GPG-geprüft)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=zecnero
+Group=zecnero
+ExecStart=/usr/bin/python3 -I /usr/local/lib/zecnero-status/zecnero-miner-json.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/www/zecnero

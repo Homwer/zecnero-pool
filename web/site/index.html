@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zecnero.de – Zecnero Mining-Pool (PPLNS, 0 % Gebühr) · inoffiziell</title>
+<meta name="description" content="Inoffizieller PPLNS-Mining-Pool für Zecnero (ZMR) ohne Gebühr (Aktion, sonst 1 %) und Auszahlung direkt aus jedem Block. Mitminen mit einem Befehl unter Windows, Linux und macOS.">
+<link rel="alternate" hreflang="en" href="https://zecnero.de/en/">
+<link rel="alternate" hreflang="de" href="https://zecnero.de/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <nav class="lang" aria-label="Sprache"><strong aria-current="page">DE</strong><a href="/en/" hreflang="en" lang="en" data-lang-link>EN</a></nav>
+  <h1><a href="/">zecnero.de</a></h1>
+  <p class="sub">Zecnero Mining-Pool (ZMR) · PPLNS, <strong>0 % Gebühr</strong> · <strong>inoffiziell</strong></p>
+</header>
+<main>
+  <p id="en-hint" class="enhint" lang="en" hidden>This page is also available <a href="/en/" hreflang="en" data-lang-link>in English</a>.</p>
+  <p class="promo"><strong>Aktion: 0 % Pool-Gebühr.</strong> Damit möglichst viele den Pool ausprobieren, verzichten wir seit dem 18.12.2026 bis auf Weiteres auf die Gebühr (vorher 1 %). Der ganze Miner-Anteil jedes Blocks geht an die Miner. Bevor wir wieder eine Gebühr nehmen, kündigen wir das hier rechtzeitig an.</p>
+  <p class="note">Dieser Pool und diese Seite gehören <strong>nicht</strong> zum Zecnero-Projekt. Das offizielle Projekt findest du auf <a href="https://zecnero.org" rel="noopener">zecnero.org</a>.</p>
+
+  <section id="live" class="live">
+    <h2>Pool live <span id="badge" class="badge">lädt …</span></h2>
+    <div class="grid">
+      <div class="tile"><span class="k">Pool-Hashrate (10 min)</span><span class="v" data-d="poolhash">–</span><span class="h" data-d="poolshare"></span></div>
+      <div class="tile"><span class="k">Aktive Miner (10 min)</span><span class="v" data-d="miners">–</span><span class="h" data-d="workers"></span></div>
+      <div class="tile"><span class="k">Erwarteter Ertrag</span><span class="v" data-d="perkh">–</span><span class="h" data-d="perkh2">je kH/s und Tag</span></div>
+      <div class="tile"><span class="k">Zeit bis Pool-Block</span><span class="v" data-d="ttb">–</span><span class="h" data-d="ttb2"></span></div>
+      <div class="tile"><span class="k">Aktuelle Runde (Effort)</span><span class="v" data-d="effort">–</span><span class="h" data-d="effort2"></span></div>
+      <div class="tile"><span class="k">Luck (Effort aller Blöcke)</span><span class="v" data-d="luck">–</span><span class="h" data-d="luck2"></span></div>
+      <div class="tile"><span class="k">PPLNS-Fenster gefüllt</span><span class="v" data-d="window">–</span><span class="h" data-d="window2"></span></div>
+      <div class="tile"><span class="k">Letzter Pool-Block</span><span class="v" data-d="last">–</span><span class="h" data-d="last2"></span></div>
+    </div>
+
+    <div id="chart" class="chart">
+      <div class="chart-head">
+        <h3>Pool-Hashrate</h3>
+        <div class="seg" role="group" aria-label="Zeitraum">
+          <button type="button" data-range="24h" aria-pressed="true">24 h</button><button type="button" data-range="7d" aria-pressed="false">7 Tage</button><button type="button" data-range="30d" aria-pressed="false">30 Tage</button>
+        </div>
+      </div>
+      <div class="chart-wrap"><div class="chart-svg"></div><div class="chart-tip" hidden></div></div>
+      <p class="small"><span class="chart-note"></span> · Netz <span data-d="nethash">–</span> · Blockhöhe <span data-d="height">–</span> · Difficulty <span data-d="diff">–</span></p>
+      <details class="chart-table"><summary>Werte als Tabelle</summary><div class="tw"><table><thead><tr><th>Zeit</th><th class="r">Pool</th><th class="r">Anteil am Netz</th><th class="r">Miner</th></tr></thead><tbody></tbody></table></div></details>
+    </div>
+
+    <div class="connect">
+      <div><span class="k">Server mit TLS</span><code>stratum+ssl://zecnero.de:3334</code></div>
+      <div><span class="k">ohne TLS</span><code>stratum+tcp://zecnero.de:3333</code></div>
+      <div class="cta"><a class="btn" href="#start">Mitminen in 1 Minute</a><a class="btn alt" href="/pool/">Blöcke &amp; meine Statistik</a></div>
+    </div>
+    <p class="small">Schätzungen gelten für die aktuelle Hashrate von Pool und Netz und sind Mittelwerte. Ein kleiner Pool findet Blöcke unregelmäßig, einzelne Runden dauern oft viel länger oder kürzer. <strong>Effort</strong> = Arbeit seit dem letzten Pool-Block ÷ Netz-Difficulty, unter 100 % ist Glück. Blöcke verlinken auf den offiziellen <a href="https://explorer.zecnero.org/" rel="noopener">Explorer</a>. Node des Pools: <span id="ver">–</span>, <span id="peers">–</span> Verbindungen, <span id="tip">–</span> · aktualisiert <span id="upd">–</span></p>
+  </section>
+
+  <section id="start" class="start">
+    <h2>Mitminen in 1 Minute</h2>
+    <p>Mine mit deinem Rechner im Pool <a href="/pool/">zecnero.de/pool</a>: PPLNS, derzeit 0 % Gebühr, Auszahlung direkt aus jedem gefundenen Block (<a href="#verteilung">so wird verteilt</a>). Du brauchst nur eine eigene <strong>transparente Zecnero-Adresse</strong> (<code>N1…</code>, <a href="#adresse">woher?</a>). Das Startskript lädt den offiziellen Miner <code>xmrig-zecnero</code>, prüft ihn und startet ihn.</p>
+
+    <div class="addrform">
+      <label class="lbl" for="myaddr">Deine Adresse (<code>N1…</code>)
+        <input id="myaddr" type="text" autocomplete="off" spellcheck="false" placeholder="N1…" aria-describedby="myaddr-msg"></label>
+      <label class="lbl" for="myworker">Gerätename (Worker, optional)
+        <input id="myworker" type="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="z. B. laptop"></label>
+    </div>
+    <p id="myaddr-msg" class="small" aria-live="polite">Trag deine Adresse ein, dann stehen unten fertige Befehle und der Link zu deiner Statistik.</p>
+    <div class="addrbar">
+      <a id="statbtn" class="btn" href="/pool/" hidden>Meine Statistik</a>
+      <label class="chk"><input type="checkbox" id="remember"> In diesem Browser merken</label>
+      <button type="button" id="forget" class="ghost" hidden>Vergessen</button>
+    </div>
+    <p class="small">Die Adresse verlässt deinen Browser nur für die Abfrage deiner Statistik. Gemerkt wird sie nur mit Haken, und dann nur hier im Browser (localStorage).</p>
+
+    <div class="tabs" role="tablist" aria-label="Betriebssystem">
+      <button type="button" role="tab" id="tab-win" aria-controls="os-win" aria-selected="true">Windows</button>
+      <button type="button" role="tab" id="tab-linux" aria-controls="os-linux" aria-selected="false">Linux</button>
+      <button type="button" role="tab" id="tab-mac" aria-controls="os-mac" aria-selected="false">macOS</button>
+    </div>
+
+    <div class="os" id="os-win" role="tabpanel" aria-labelledby="tab-win">
+      <h3 class="osh">Windows</h3>
+      <p><strong>PowerShell</strong> öffnen (Start-Menü, „PowerShell“ tippen, kein Administrator nötig) und einfügen:</p>
+      <div class="cmdbox"><pre class="cmd" id="cmd-win2" data-cmd="win">&amp; ([scriptblock]::Create((irm https://zecnero.de/start.ps1))) -Address N1DEINEADRESSE</pre><button type="button" class="copy" data-copy="cmd-win2">Kopieren</button></div>
+      <p class="small guidelink" hidden><a href="#adresse" data-showguide>Noch keine Adresse? Anleitung anzeigen</a></p>
+      <p class="small">Kürzer, dann fragt das Skript nach der Adresse: <code>irm https://zecnero.de/start.ps1 | iex</code>. Feste Thread-Zahl: <code>-Threads 4</code> anhängen. Windows 10/11, 64 Bit. Fehlt das Recht für Large Pages, erklärt das Skript, wie du es einmalig einschaltest (etwa 20 % schneller). Der Virenscanner meldet Miner oft, siehe <a href="#hinweise">Hinweise</a>.</p>
+    </div>
+
+    <div class="os" id="os-linux" role="tabpanel" aria-labelledby="tab-linux">
+      <h3 class="osh">Linux</h3>
+      <p>Im Terminal als normaler Benutzer (nicht mit <code>sudo</code> starten):</p>
+      <div class="cmdbox"><pre class="cmd" id="cmd-linux" data-cmd="sh">curl -fsSL https://zecnero.de/start.sh | sh -s -- N1DEINEADRESSE</pre><button type="button" class="copy" data-copy="cmd-linux">Kopieren</button></div>
+      <p class="small guidelink" hidden><a href="#adresse" data-showguide>Noch keine Adresse? Anleitung anzeigen</a></p>
+      <p class="small">x86-64. Feste Thread-Zahl: <code>--threads 4</code> anhängen. Fehlen Huge Pages, fragt das Skript, ob es sie mit <code>sudo</code> einschalten soll (bis zum Neustart, auf Wunsch dauerhaft). Überspringen kostet etwa 20 % Leistung. Ohne Rückfrage: <code>--yes</code> bzw. <code>--no-hugepages</code>.</p>
+    </div>
+
+    <div class="os" id="os-mac" role="tabpanel" aria-labelledby="tab-mac">
+      <h3 class="osh">macOS</h3>
+      <p class="warnbox needaddr"><strong>Für das Erzeugen einer Adresse gibt es auf macOS derzeit keinen offiziellen Support.</strong> Das offizielle <code>zecnero-keygen</code> gibt es nur für Linux und Windows.</p>
+      <p>Der Miner selbst läuft auf dem Mac (Apple Silicon und Intel, ab macOS 11).</p>
+      <p class="small guidelink" hidden><a href="#adresse" data-showguide>Noch keine Adresse? Anleitung anzeigen</a></p>
+      <ol class="steps">
+        <li class="needaddr"><strong>Adresse auf einem Windows- oder Linux-Rechner erzeugen</strong>, Schritt für Schritt unter <a href="#adresse">N1-Adresse erzeugen</a>. Am Ende hast du die Datei <code>MINING-KEY.txt</code> mit Adresse und privatem Schlüssel.</li>
+        <li class="needaddr"><strong>Sichern:</strong> Den privaten Schlüssel offline aufbewahren (Ausdruck oder USB-Stick), nie weitergeben, nirgends eintippen. Für den Pool brauchst du nur die Zeile <code>address: N1…</code>.</li>
+        <li><strong>Auf dem Mac</strong> im <strong>Terminal</strong> (Programme › Dienstprogramme) mit dieser Adresse starten:
+          <div class="cmdbox"><pre class="cmd" id="cmd-mac" data-cmd="sh">curl -fsSL https://zecnero.de/start.sh | sh -s -- N1DEINEADRESSE</pre><button type="button" class="copy" data-copy="cmd-mac">Kopieren</button></div>
+          Das Skript nutzt auf Apple Silicon höchstens die Leistungskerne.</li>
+        <li><strong>Oder von Hand:</strong> <code>xmrig-zecnero-macos.tar.gz</code> aus dem <a class="dl-base" href="https://downloads.zecnero.org/mainnet-v1.0.0/" rel="noopener">offiziellen Release</a> laden (ein Programm für Apple Silicon und Intel), prüfen und entpacken:
+          <pre>shasum -a 256 xmrig-zecnero-macos.tar.gz     # mit der Zeile in SHA256SUMS vergleichen
+tar -xf xmrig-zecnero-macos.tar.gz
+xattr -d com.apple.quarantine xmrig-zecnero  # nur nötig, wenn per Browser geladen</pre>
+          <div class="cmdbox"><pre class="cmd" id="cmd-macman" data-cmd="manual">./xmrig-zecnero -o zecnero.de:3334 --tls -a rx/zecnero2 -u N1DEINEADRESSE.mac -p x -t 4</pre><button type="button" class="copy" data-copy="cmd-macman">Kopieren</button></div>
+          Der Mac-Build ist nur ad hoc signiert und nicht von Apple notarisiert (laut BUILD-INFO des Releases). Per Browser geladen blockiert macOS deshalb den ersten Start. Dann hilft die <code>xattr</code>-Zeile oben, oder im Finder Ctrl-Klick auf <code>xmrig-zecnero</code> und „Öffnen“ (ab macOS 15: Systemeinstellungen › Datenschutz &amp; Sicherheit › „Dennoch öffnen“). Mit dem Skript (<code>curl</code>) tritt das nicht auf.</li>
+        <li><strong>Coins abschirmen:</strong> Ausgezahlte Coins sind nach 100 Bestätigungen ausgebbar und müssen dann in der Wallet abgeschirmt werden. Laut offizieller Doku geht das mit der Kommandozeilen-Wallet (<code>import</code>, dann <code>shield</code>), die im Mainnet einen eigenen Node braucht. Den gibt es nur für Linux (Windows über WSL). Dafür brauchst du also die Wallet auf Windows oder Linux, siehe <a href="https://zecnero.org/wallets" rel="noopener">zecnero.org/wallets</a>.</li>
+      </ol>
+    </div>
+
+    <details>
+    <summary>Was das Skript macht, und wie du es vorher liest</summary>
+    <ol class="steps">
+      <li>Liest <a href="/miner.json">zecnero.de/miner.json</a>: die neueste offizielle Miner-Version mit Prüfsumme. zecnero.de übernimmt eine neue Version erst, wenn die Signatur des Zecnero-Release-Keys stimmt (<code>FFFC 8AC0 2BF7 B4B4 50B4 3B1F 6532 09A3 44E7 5767</code>).</li>
+      <li>Gleicht die Prüfsumme mit der offiziellen <code>SHA256SUMS</code> auf downloads.zecnero.org ab, lädt den Miner von dort und prüft die Datei. Passt etwas nicht, bricht es ab.</li>
+      <li>Wählt die Threads: <strong>1 Thread je 2 MB L3-Cache</strong> (so viel braucht RandomX je Thread), höchstens alle Kerne außer einem.</li>
+      <li>Prüft Huge Pages (Linux: Rückfrage, ob per <code>sudo</code> einschalten), schreibt <code>~/zecnero-miner/config.json</code> (Login <code>ADRESSE.Gerätename</code>, ohne Gerätename der Rechnername, Verbindung per <strong>TLS</strong> auf Port 3334), zeigt eine Übersicht mit dem Link zu deiner Statistik und startet den Miner im Vordergrund. Beenden mit <kbd>Strg</kbd>+<kbd>C</kbd>.</li>
+    </ol>
+    <p class="small">Kein root nötig, kein Autostart. Am System ändert sich nur etwas, wenn du unter Linux den Huge Pages zustimmst. Entfernen: Ordner <code>zecnero-miner</code> im Benutzerordner löschen. Meldungen auf Deutsch oder Englisch je nach Systemsprache (<code>--lang en</code> bzw. <code>-Lang en</code>). Ohne TLS: <code>--no-tls</code> bzw. <code>-NoTls</code>.</p>
+    <p><strong>Lieber erst lesen, dann ausführen?</strong> Das ist bei jedem Skript aus dem Netz eine gute Idee:</p>
+    <pre>curl -fsSLo start.sh https://zecnero.de/start.sh     # Linux/macOS: laden
+less start.sh                                        # lesen
+sh start.sh N1DEINEADRESSE                           # starten
+
+irm https://zecnero.de/start.ps1 -OutFile start.ps1  # Windows: laden
+notepad start.ps1                                    # lesen
+powershell -ExecutionPolicy Bypass -File .\start.ps1 -Address N1DEINEADRESSE</pre>
+    <p class="small">Direkt ansehen: <a href="/start.sh">start.sh</a> · <a href="/start.ps1">start.ps1</a>. Der Miner selbst kommt immer vom offiziellen Download-Server und wird gegen die signierte Prüfsummenliste geprüft.</p>
+    </details>
+
+    <details>
+      <summary>Ohne Skript: manuell in 4 Schritten</summary>
+      <ol class="steps">
+        <li><strong>Miner laden</strong> von <a class="dl-base" href="https://downloads.zecnero.org/mainnet-v1.0.0/" rel="noopener">downloads.zecnero.org/<span class="dl-rel">mainnet-v1.0.0</span>/</a>: Windows <code>xmrig-zecnero-windows-x86_64.zip</code>, Linux <code>xmrig-zecnero-linux-x86_64.tar.xz</code>, macOS <code>xmrig-zecnero-macos.tar.gz</code>, dazu <code>SHA256SUMS</code>.</li>
+        <li><strong>Prüfsumme vergleichen</strong> mit der Zeile in <code>SHA256SUMS</code>:
+          <pre>sha256sum -c --ignore-missing SHA256SUMS                # Linux
+shasum -a 256 xmrig-zecnero-macos.tar.gz                 # macOS
+Get-FileHash .\xmrig-zecnero-windows-x86_64.zip         # Windows</pre>
+          Die Signatur von <code>SHA256SUMS</code> prüfst du wie auf <a href="https://zecnero.org/mine" rel="noopener">zecnero.org/mine</a> beschrieben.</li>
+        <li><strong>Entpacken</strong>: <code>tar -xf xmrig-zecnero-*.tar.*</code> bzw. ZIP im Explorer entpacken.</li>
+        <li><strong>Starten</strong> (Threads siehe Rechner unten):
+          <div class="cmdbox"><pre class="cmd" id="cmd-manual" data-cmd="manual">./xmrig-zecnero -o zecnero.de:3334 --tls -a rx/zecnero2 -u N1DEINEADRESSE.rechner1 -p x -t 4</pre><button type="button" class="copy" data-copy="cmd-manual">Kopieren</button></div>
+          Unter Windows <code>.\xmrig-zecnero.exe</code> mit denselben Angaben.</li>
+      </ol>
+      <p class="small">Server <code>stratum+ssl://zecnero.de:3334</code> mit TLS (<code>--tls</code>), oder <code>stratum+tcp://zecnero.de:3333</code> ohne TLS, beide IPv4 und IPv6. Login: deine <code>N1…</code>-Adresse, optional <code>.gerätename</code> (bis 32 Zeichen, <code>A–Z a–z 0–9 _ -</code>). Abgeschirmte Adressen (<code>nu1…</code>) gehen nicht.</p>
+    </details>
+
+    <details id="threads">
+    <summary>Wie viele Threads?</summary>
+    <p>RandomX braucht je Thread 2 MB L3-Cache. Mehr Threads als Cache bringen nichts, sie warten nur auf den Speicher. Einen Kern lassen wir frei, damit der Rechner bedienbar bleibt.</p>
+    <div class="calc">
+      <label>L3-Cache (MB) <input id="c-l3" type="number" min="1" max="2048" inputmode="numeric" value="32"></label>
+      <label>Logische Kerne <input id="c-cpu" type="number" min="1" max="1024" inputmode="numeric" value="16"></label>
+      <output id="c-out" for="c-l3 c-cpu">15 Threads</output>
+    </div>
+    <p class="small" id="c-why">32 MB → max. 16 (2 MB je Thread), 16 Kerne → max. 15 (einer bleibt frei) → 15</p>
+    <p class="small">L3-Cache findest du unter Windows im Task-Manager (Leistung › CPU), unter Linux mit <code>lscpu | grep L3</code> (Server mit mehreren Prozessoren: je Prozessor zählen, ältere <code>lscpu</code> zeigen den Wert nur für einen, dann mit der Zahl der Prozessoren malnehmen), auf Intel-Macs mit <code>sysctl hw.l3cachesize</code>. Apple Silicon hat keinen klassischen L3, dort ist die Zahl der Leistungskerne ein guter Wert. Probier ein, zwei Threads mehr oder weniger und behalte den schnellsten Wert.</p>
+    </details>
+
+    <div id="addr-guide" class="needaddr">
+    <h3 id="adresse">N1-Adresse erzeugen</h3>
+    <p>Der Pool zahlt direkt aus dem Block, und das geht nur an <strong>transparente</strong> Adressen (<code>N1…</code>). Die normalen Wallet-Adressen (<code>nu1…</code>) gehen dafür nicht. Wer den offiziellen Installer schon nutzt, hat eine: <code>zecnero-miner address</code>. Sonst mit dem offiziellen <strong>zecnero-keygen</strong> (Linux oder Windows, auf macOS nicht offiziell unterstützt):</p>
+    <ol class="steps">
+      <li><strong>Laden</strong> aus dem Release <a href="https://downloads.zecnero.org/mainnet-v1.0.0/" rel="noopener">mainnet-v1.0.0</a>: <code>zecnero-keygen-linux-x86_64.tar.xz</code> bzw. <code>zecnero-keygen-windows-x86_64.zip</code>, dazu <code>SHA256SUMS</code> (und für die Signatur <code>SHA256SUMS.asc</code>, siehe <a href="https://zecnero.org/mine" rel="noopener">zecnero.org/mine</a>).</li>
+      <li><strong>Prüfen und entpacken:</strong>
+        <pre>sha256sum -c --ignore-missing SHA256SUMS     # Linux: muss "OK" melden
+tar -xf zecnero-keygen-linux-x86_64.tar.xz
+
+Get-FileHash .\zecnero-keygen-windows-x86_64.zip   # Windows: mit SHA256SUMS vergleichen,
+                                                   # dann ZIP entpacken (zecnero-keygen.exe)</pre></li>
+      <li><strong>Schlüssel erzeugen</strong> (überschreibt keine vorhandene Datei):
+        <pre>(set -C; umask 077; ./zecnero-keygen --network mainnet &gt; MINING-KEY.txt)    # Linux
+cat MINING-KEY.txt
+
+if (Test-Path MINING-KEY.txt) { "MINING-KEY.txt gibt es schon" } else { cmd /c "zecnero-keygen.exe --network mainnet &gt; MINING-KEY.txt" }    # Windows
+type MINING-KEY.txt</pre>
+        Die Datei enthält <code>network</code>, <code>address</code> (beginnt mit <code>N1</code>), <code>private key</code> und <code>secret (hex)</code>.</li>
+      <li><strong>Sichern:</strong> Der private Schlüssel ist der einzige Weg, die Coins auszugeben. Niemand hat eine Kopie und niemand kann ihn wiederherstellen. Offline aufbewahren, nie weitergeben, nirgends eintippen, auch nicht hier. Für den Pool brauchst du nur die <code>address</code>.</li>
+      <li><strong>Später ausgeben:</strong> nach 100 Bestätigungen den Schlüssel in die Kommandozeilen-Wallet importieren und die Coins abschirmen (<a href="https://zecnero.org/wallets" rel="noopener">zecnero.org/wallets</a>).</li>
+    </ol>
+
+    </div>
+
+    <h3 id="hinweise">Hinweise</h3>
+    <ul>
+      <li><strong>Nur auf eigenen Geräten</strong> minen. Nicht auf Arbeits- oder Schulrechnern und nicht auf gemieteten Servern, deren Bedingungen Mining verbieten.</li>
+      <li><strong>Virenscanner</strong> melden Miner oft, auch den offiziellen. Wenn die Prüfsumme stimmt und du minen willst: nur den Ordner <code>zecnero-miner</code> ausnehmen, den Scanner nicht abschalten.</li>
+      <li><strong>Strom und Wärme:</strong> Der Rechner läuft unter Volllast, wird warm und verbraucht deutlich mehr Strom. Laptops am Netzteil betreiben und eher weniger Threads nehmen.</li>
+    </ul>
+  </section>
+
+  <section id="verteilung">
+    <h2>So wird verteilt</h2>
+    <p>Der Pool zahlt jeden gefundenen Block <strong>direkt aus der Coinbase</strong> an alle Beteiligten aus, jeweils mit einer eigenen Ausgabe an ihre <code>N1…</code>-Adresse. Es gibt keine Pool-Wallet, wir verwahren nichts.</p>
+    <ol class="steps">
+      <li><strong>Shares zählen (PPLNS):</strong> Dein Miner liefert Shares, jeder wird mit RandomX geprüft. Gezählt werden die letzten Shares, deren Schwierigkeit zusammen <span class="pv" data-pv="factor">200 %</span> der Netz-Difficulty ergibt (das PPLNS-Fenster). Dein Anteil ist die Schwierigkeit deiner Shares im Fenster, geteilt durch die aller Shares im Fenster.</li>
+      <li><strong>Block gefunden:</strong> Der Founder-Anteil des Netzes geht unverändert raus, darum kümmert sich das Netz selbst. Vom Miner-Anteil gehen <span class="pv" data-pv="fee">0 %</span> Gebühr an den Betreiber, der Rest an die Miner im Fenster.</li>
+      <li><strong>Kleinbeträge:</strong> Unter <span class="pv" data-pv="minpay">0,001 ZMR</span> (Mindestauszahlung) oder wenn ein Block mehr als <span class="pv" data-pv="maxout">200</span> Ausgaben bräuchte, wird dein Betrag als <strong>Guthaben</strong> vorgemerkt und mit einem späteren Block ausgezahlt. <strong>Wird der Pool eingestellt, verfällt offenes Guthaben.</strong></li>
+      <li><strong>Ausgeben:</strong> Coins aus der Coinbase sind erst nach <strong>100 Bestätigungen</strong> ausgebbar. Dann schirmst du sie in der Wallet ab (in den Orchard-Pool), erst danach kannst du sie senden.</li>
+    </ol>
+    <p class="example" id="pv-example">Rechenbeispiel: Bringt ein Block 6,0625 ZMR Miner-Anteil, gehen 1 % = 0,0606 ZMR Gebühr ab und 6,0019 ZMR an die Miner. Hast du 10 % der Share-Schwierigkeit im Fenster, bekommst du 0,6002 ZMR.</p>
+    <p class="small">Wer im nächsten Block wie viel bekäme, zeigt <a href="/pool/">zecnero.de/pool</a> live. Deine eigenen Werte: Adresse oben eintragen und „Meine Statistik“ öffnen.</p>
+  </section>
+
+
+  <section>
+    <h2>Was ist Zecnero?</h2>
+    <p>Zecnero ist eine junge Kryptowährung: eine Abspaltung von Zcash, deren Zahlungen immer abgeschirmt sind. Gemint wird auf der CPU mit RandomX. Das Mainnet läuft seit dem 12.12.2026. Details, Wallets und Miner stehen auf <a href="https://zecnero.org" rel="noopener">zecnero.org</a>.</p>
+    <p class="small">Keine Anlageberatung. Junge Kryptowährungen sind sehr riskant.</p>
+  </section>
+
+  <section>
+    <h2>Für Node-Betreiber</h2>
+    <p>Du betreibst selbst <code>zecnerod</code>? Trag uns als zusätzlichen Peer ein. Dann findet dein Node das Netz auch dann, wenn die offiziellen Seeds nicht erreichbar sind, und das Netz hängt beim Start nicht an einem einzigen Betreiber.</p>
+    <pre>[network]
+initial_mainnet_peers = [
+    "seed1.zecnero.org:8733",
+    "zecnero.de:8733",
+]</pre>
+    <p class="small">Port 8733 ist nur für Nodes (IPv4 und IPv6). Zum Minen nutze den Pool auf Port 3334 (TLS) oder 3333, siehe <a href="#start">Mitminen</a>. Eine RPC- oder Wallet-Schnittstelle gibt es nicht.</p>
+  </section>
+</main>
+<footer><a href="/impressum.html">Impressum &amp; Datenschutz</a></footer>
+<script src="/lang.js"></script>
+<script src="/dash.js"></script>
+<script src="/app.js"></script>
+<script src="/mitminen.js"></script>
+</body>
+</html>

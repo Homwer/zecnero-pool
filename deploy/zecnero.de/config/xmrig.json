@@ -1,0 +1,11 @@
+{
+  "autosave": false,
+  "background": false,
+  "colors": false,
+  "donate-level": 0,
+  "print-time": 300,
+  "http": { "enabled": true, "host": "127.0.0.1", "port": 18080, "access-token": null, "restricted": true },
+  "cpu": { "enabled": true, "huge-pages": true, "huge-pages-jit": false, "yield": true, "priority": 0, "max-threads-hint": 100 },
+  "randomx": { "init": -1, "mode": "fast", "1gb-pages": false, "rdmsr": false, "wrmsr": false, "numa": true },
+  "pools": [ { "url": "127.0.0.1:3333", "algo": "rx/zecnero2", "user": "N167AxNRwqUp39KSzJGnXxfwLpahpenjMeX.ender", "pass": "x", "keepalive": true, "tls": false } ]
+}

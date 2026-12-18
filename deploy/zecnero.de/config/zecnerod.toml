@@ -1,0 +1,138 @@
+# Default configuration for zecnerod.
+#
+# This file can be used as a skeleton for custom configs.
+#
+# Unspecified fields use default values. Optional fields are Some(field) if the
+# field is present and None if it is absent.
+#
+# This file is generated as an example using zecnerod's current defaults.
+# You should set only the config options you want to keep, and delete the rest.
+# Only a subset of fields are present in the skeleton, since optional values
+# whose default is None are omitted.
+#
+# Each section appears once. Change a value in its section rather than adding
+# the section again: a second [rpc] or [mining] table is a TOML error.
+#
+# The fields a miner needs (network, rpc, mining, peers and the state
+# directory) are documented in docs/mining-config.md in the zecnerod
+# repository.
+#
+# CONFIGURATION SOURCES (in order of precedence, highest to lowest):
+#
+# 1. The --network command-line flag, for network.network only
+#
+# 2. Environment variables with ZECNERO_ prefix
+#    - Format: ZECNERO_SECTION__KEY (double underscore for nested keys)
+#    - Other ZECNERO_ variables are not config, and are ignored
+#    - Examples:
+#      - ZECNERO_NETWORK__NETWORK=Testnet
+#      - ZECNERO_RPC__LISTEN_ADDR=127.0.0.1:18732
+#      - ZECNERO_STATE__CACHE_DIR=/path/to/cache
+#      - ZECNERO_TRACING__FILTER=debug
+#      - ZECNERO_METRICS__ENDPOINT_ADDR=0.0.0.0:9999
+#
+# 3. Configuration file (TOML format)
+#    - At the path specified via -c flag, e.g. `zecnerod -c myconfig.toml start`, or
+#    - At the default path in the user's preference directory (platform-dependent, see below)
+#
+# 4. Hard-coded defaults (lowest precedence)
+#
+# The user's preference directory and the default path to the `zecnerod` config are platform dependent,
+# based on `dirs::preference_dir`, see https://docs.rs/dirs/latest/dirs/fn.preference_dir.html :
+#
+# | Platform | Value                                 | Example                                   |
+# | -------- | ------------------------------------- | ----------------------------------------- |
+# | Linux    | `$XDG_CONFIG_HOME` or `$HOME/.config` | `$HOME/.config/zecnerod.toml`             |
+# | macOS    | `$HOME/Library/Preferences`           | `$HOME/Library/Preferences/zecnerod.toml` |
+# | Windows  | `{FOLDERID_RoamingAppData}`           | `%APPDATA%\zecnerod.toml`                 |
+
+[consensus]
+checkpoint_sync = true
+
+[health]
+enforce_on_test_networks = false
+min_connected_peers = 1
+ready_max_blocks_behind = 2
+ready_max_tip_age = "5m"
+
+[mempool]
+eviction_memory_time = "1h"
+max_datacarrier_bytes = 83
+tx_cost_limit = 80000000
+
+[metrics]
+
+[mining]
+miner_address = "N167AxNRwqUp39KSzJGnXxfwLpahpenjMeX"
+# The transparent address that blocks mined through this node pay their
+# reward to. getblocktemplate refuses to give out work until it is set.
+# Make an address with `zecnero-keygen --network mainnet`, put it
+# here without the leading #, and restart zecnerod.
+# miner_address = "N1..."
+internal_miner = false
+
+[network]
+cache_dir = true
+crawl_new_peer_interval = "1m 1s"
+initial_mainnet_peers = [
+    "dnsseed.zecnero.org:8733",
+    "seed1.zecnero.org:8733",
+    "seed2.zecnero.org:8733",
+    "seed3.zecnero.org:8733",
+    "seed4.zecnero.org:8733",
+]
+initial_testnet_peers = [
+    "testnet-dnsseed.zecnero.org:18733",
+    "seed1.zecnero.org:18733",
+    "seed2.zecnero.org:18733",
+    "172.93.167.19:18733",
+    "81.92.192.104:18733",
+]
+listen_addr = "[::]:8733"
+max_connections_per_ip = 1
+network = "Mainnet"
+peerset_initial_target_size = 25
+
+[notify]
+
+[rpc]
+# The JSON-RPC server that zecnero-bridge and wallets connect to, on the
+# loopback address only. With cookie authentication on, zecnerod writes a new
+# password to <cookie_dir>/.cookie at every start, and clients read it there.
+cookie_dir = "/var/lib/zecnero"
+debug_force_finished_sync = false
+enable_cookie_auth = true
+listen_addr = "127.0.0.1:8732"
+max_response_body_size = 52428800
+parallel_cpu_threads = 0
+
+[state]
+cache_dir = "/var/lib/zecnero"
+debug_skip_non_finalized_state_backup_task = false
+delete_old_database = true
+ephemeral = false
+should_backup_non_finalized_state = true
+
+[sync]
+checkpoint_verify_concurrency_limit = 1000
+download_concurrency_limit = 50
+full_verify_concurrency_limit = 20
+parallel_cpu_threads = 0
+
+[tracing]
+buffer_limit = 128000
+force_use_color = false
+use_color = false
+use_journald = false
+
+[zcashd_compat]
+block_gossip_peer_ips = []
+enabled = false
+manage_zcashd = false
+restart_backoff = "2s"
+restart_backoff_max = "5m"
+restart_reset_after = "1h"
+shutdown_grace_period = "5m"
+startup_delay = "1s"
+zcashd_extra_args = []
+zcashd_source = "path"

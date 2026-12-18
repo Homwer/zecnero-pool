@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zecnero.de Pool – Statistik des Zecnero Mining-Pools (PPLNS, 0 % Gebühr) · inoffiziell</title>
+<meta name="description" content="Inoffizieller PPLNS-Mining-Pool für Zecnero (ZMR): Auszahlung direkt aus der Coinbase jedes Blocks, derzeit 0 % Gebühr.">
+<link rel="alternate" hreflang="en" href="https://zecnero.de/en/pool/">
+<link rel="stylesheet" href="/pool/style.css">
+</head>
+<body>
+<header>
+  <nav class="lang" aria-label="Sprache"><strong aria-current="page">DE</strong><a href="/en/pool/" hreflang="en" lang="en" data-lang-link>EN</a></nav>
+  <h1><a href="/">zecnero.de</a> <span class="thin">Pool</span></h1>
+  <p class="sub">Zecnero Mining-Pool (ZMR) · PPLNS, <strong>0 % Gebühr</strong> · <strong>inoffiziell</strong> · <a href="/#start">Mitminen</a></p>
+</header>
+<main>
+  <p class="promo"><strong>Aktion: 0 % Pool-Gebühr.</strong> Damit möglichst viele den Pool ausprobieren, verzichten wir seit dem 18.12.2026 bis auf Weiteres auf die Gebühr (vorher 1 %). Der ganze Miner-Anteil jedes Blocks geht an die Miner. Bevor wir wieder eine Gebühr nehmen, kündigen wir das hier rechtzeitig an.</p>
+  <p class="note">Dieser Pool gehört <strong>nicht</strong> zum Zecnero-Projekt. Das offizielle Projekt findest du auf <a href="https://zecnero.org" rel="noopener">zecnero.org</a>. Der Pool zahlt jeden gefundenen Block direkt aus der Coinbase an alle Beteiligten aus. Er hat keine eigene Wallet und hält nie Geld für dich.</p>
+
+  <section>
+    <h2>Pool <span id="badge" class="badge">lädt …</span></h2>
+    <div class="grid">
+      <div class="tile"><span class="k">Pool-Hashrate</span><span class="v" id="hash10">–</span><span class="h" id="hash60"></span></div>
+      <div class="tile"><span class="k">Aktive Miner (10 min)</span><span class="v" id="miners">–</span><span class="h" id="workers"></span></div>
+      <div class="tile"><span class="k">Blockhöhe</span><span class="v" id="height">–</span><span class="h" id="algo"></span></div>
+      <div class="tile"><span class="k">Netz-Difficulty</span><span class="v" id="diff">–</span></div>
+      <div class="tile"><span class="k">Letzter Pool-Block</span><span class="v" id="last">–</span><span class="h" id="last2"></span></div>
+      <div class="tile"><span class="k">Gefundene Blöcke</span><span class="v" id="found">–</span><span class="h" id="found2"></span></div>
+      <div class="tile"><span class="k">PPLNS-Fenster</span><span class="v" id="window">–</span><span class="h" id="window2"></span><span class="h" data-d="window2"></span></div>
+      <div class="tile"><span class="k">Nächster Block zahlt</span><span class="v" id="next">–</span><span class="h" id="next2"></span></div>
+      <div class="tile"><span class="k">Aktuelle Runde (Effort)</span><span class="v" data-d="effort">–</span><span class="h" data-d="effort2"></span></div>
+      <div class="tile"><span class="k">Luck (Effort aller Blöcke)</span><span class="v" data-d="luck">–</span><span class="h" data-d="luck2"></span></div>
+      <div class="tile"><span class="k">Zeit bis Pool-Block</span><span class="v" data-d="ttb">–</span><span class="h" data-d="ttb2"></span></div>
+      <div class="tile"><span class="k">Erwarteter Ertrag</span><span class="v" data-d="perkh">–</span><span class="h" data-d="perkh2">je kH/s und Tag</span></div>
+    </div>
+
+    <div id="chart" class="chart">
+      <div class="chart-head">
+        <h3>Pool-Hashrate</h3>
+        <div class="seg" role="group" aria-label="Zeitraum">
+          <button type="button" data-range="24h" aria-pressed="true">24 h</button><button type="button" data-range="7d" aria-pressed="false">7 Tage</button><button type="button" data-range="30d" aria-pressed="false">30 Tage</button>
+        </div>
+      </div>
+      <div class="chart-wrap"><div class="chart-svg"></div><div class="chart-tip" hidden></div></div>
+      <p class="small"><span class="chart-note"></span> · Netz <span data-d="nethash">–</span></p>
+      <details class="chart-table"><summary>Werte als Tabelle</summary><div class="tw"><table><thead><tr><th>Zeit</th><th class="r">Pool</th><th class="r">Anteil am Netz</th><th class="r">Miner</th></tr></thead><tbody></tbody></table></div></details>
+    </div>
+    <p class="small">Gebühr <span id="fee">0 %</span> · aktualisiert <span id="upd">–</span> · Werte alle 30 s neu. Schätzungen gelten für die aktuelle Hashrate von Pool und Netz und sind Mittelwerte, einzelne Runden dauern oft viel länger oder kürzer. <strong>Effort</strong> = Arbeit seit dem letzten Pool-Block ÷ Netz-Difficulty, unter 100 % ist Glück.</p>
+  </section>
+
+  <section>
+    <h2>Deine Statistik</h2>
+    <div class="search">
+      <input id="addr" type="text" autocomplete="off" spellcheck="false" placeholder="Deine N1…-Adresse" aria-label="Auszahlungsadresse">
+      <button id="show" type="button">Anzeigen</button>
+    </div>
+    <p id="minererr" class="small err" hidden></p>
+    <div id="miner" hidden>
+      <div class="grid">
+        <div class="tile"><span class="k">Hashrate</span><span class="v" id="m-hash10">–</span><span class="h" id="m-hash60"></span></div>
+        <div class="tile"><span class="k">Anteil im Fenster</span><span class="v" id="m-share">–</span></div>
+        <div class="tile"><span class="k">Im nächsten Block</span><span class="v" id="m-next">–</span></div>
+        <div class="tile"><span class="k">Guthaben</span><span class="v" id="m-credit">–</span><span class="h">wird mit späteren Blöcken ausgezahlt</span></div>
+        <div class="tile"><span class="k">Ausgezahlt</span><span class="v" id="m-paid">–</span><span class="h" id="m-paid2"></span></div>
+      </div>
+      <div id="m-chart" class="chart">
+        <div class="chart-head"><h3>Deine Hashrate, 24 h</h3></div>
+        <div class="chart-wrap"><div class="chart-svg"></div><div class="chart-tip" hidden></div></div>
+        <p class="small">Aus deinen Shares der letzten 24 Stunden, je 30 Minuten. Länger speichert der Pool keine Werte je Adresse.</p>
+      </div>
+      <h3>Worker</h3>
+      <div class="tw"><table><thead><tr><th>Name</th><th class="r">10 min</th><th class="r">1 h</th><th class="r">Letzter Share</th></tr></thead><tbody id="m-workers"></tbody></table></div>
+      <h3>Auszahlungen</h3>
+      <div class="tw"><table><thead><tr><th>Block (Explorer)</th><th>Zeit</th><th class="r">Betrag</th><th>Status</th></tr></thead><tbody id="m-payouts"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mitmachen</h2>
+    <p class="quick"><strong>Schnellstart:</strong> ein Befehl für Windows, Linux und macOS, der den offiziellen Miner lädt, prüft und startet: <a href="/#start">Mitminen in 1 Minute</a>. Dort trägst du einmal deine Adresse ein und bekommst fertige Befehle.</p>
+    <p>Mine mit <a href="https://zecnero.org/mine" rel="noopener">xmrig-zecnero</a> (oder einem anderen RandomX-Miner mit Zecnero-Unterstützung) auf:</p>
+    <pre id="cmd">./xmrig-zecnero -o zecnero.de:3334 --tls -a rx/zecnero2 -u N1DEINEADRESSE.rechner1 -p x</pre>
+    <ul>
+      <li><strong>Server:</strong> <code>stratum+ssl://zecnero.de:3334</code> mit TLS (in xmrig <code>--tls</code> bzw. <code>"tls": true</code>), oder <code>stratum+tcp://zecnero.de:3333</code> ohne TLS. Beide IPv4 und IPv6. Das Zertifikat ist von Let's Encrypt für zecnero.de. xmrig prüft es ohne <code>--tls-fingerprint</code> nicht, TLS schützt dann vor Mitlesen, nicht vor einem aktiven Angreifer. Den Fingerabdruck festzunageln lohnt nicht, er ändert sich bei jeder Verlängerung (alle 60 bis 90 Tage).</li>
+      <li><strong>Login:</strong> deine eigene <strong>transparente</strong> Adresse (<code>N1…</code>), optional mit Worker-Namen: <code>N1…ADRESSE.worker</code> (bis 32 Zeichen, <code>A–Z a–z 0–9 _ -</code>). Abgeschirmte Adressen (<code>nu1…</code>) gehen nicht, weil nur transparente Ausgaben in der Coinbase erlaubt sind.</li>
+      <li><strong>Difficulty:</strong> passt sich an (etwa ein Share alle 15 s). Fest geht mit <code>+DIFF</code>, z. B. <code>N1…ADRESSE.worker+50000</code>.</li>
+      <li><strong>Passwort:</strong> egal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>So zahlt der Pool</h2>
+    <ul>
+      <li><strong>PPLNS:</strong> Jeder Block wird nach den letzten Shares verteilt, deren Schwierigkeit zusammen <span id="factor">das Doppelte</span> der Netz-Difficulty ergibt. Dein Anteil ist die Schwierigkeit deiner Shares in diesem Fenster. Jeder Share wird mit RandomX geprüft.</li>
+      <li><strong>Gebühr <span id="fee2">0 %</span></strong> des Miner-Anteils. Der Founder-Anteil des Protokolls bleibt unverändert.</li>
+      <li><strong>Direkt aus der Coinbase:</strong> Jeder gefundene Block zahlt alle Beteiligten mit eigenen Ausgaben an ihre Adresse. Es gibt keine Pool-Wallet und keine nachträglichen Auszahlungen.</li>
+      <li><strong>Reife:</strong> Coinbase-Ausgaben sind erst nach <strong>100 Blöcken</strong> ausgebbar. Danach musst du sie in deiner Wallet <strong>abschirmen (shielden)</strong>, bevor du sie weiter senden kannst.</li>
+      <li><strong>Kleinstbeträge:</strong> Beträge unter <span id="minpay">0,001 ZMR</span> (oder über <span id="maxout">200</span> Ausgaben je Block hinaus) werden als <strong>Guthaben</strong> vorgemerkt und mit einem späteren Block ausgezahlt.</li>
+      <li><strong>Wird der Pool eingestellt, verfällt offenes Guthaben.</strong> Es liegt nirgends Geld dafür bereit, es entsteht erst mit späteren Blöcken.</li>
+      <li><strong>Verwaiste Blöcke</strong> (an ihrer Höhe steht 10 Blöcke tief ein anderer Block) zahlen nichts. Was sie verrechnet hatten, wird im Guthaben zurückgebucht. Kommt ein Block vor der Reife zurück in die Kette, gilt er wieder.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Blöcke des Pools</h2>
+    <div class="tw"><table><thead><tr><th>Höhe (Explorer)</th><th>Zeit</th><th>Gefunden von</th><th class="r">Miner-Anteil</th><th class="r">Ausgaben</th><th class="r">Effort</th><th>Status</th></tr></thead><tbody id="blocks"><tr><td colspan="7" class="small">lädt …</td></tr></tbody></table></div>
+    <p class="small">Jede Höhe verlinkt auf den offiziellen <a href="https://explorer.zecnero.org/" rel="noopener">Zecnero-Explorer</a>. Dort siehst du die Coinbase des Blocks mit allen Auszahlungen, also auch, dass die Verteilung hier stimmt. Verwaiste Blöcke sind nicht verlinkt, an ihrer Höhe steht ein anderer Block.</p>
+  </section>
+
+  <section>
+    <p class="small">Keine Anlageberatung. Junge Kryptowährungen sind sehr riskant. Der Pool läuft ohne Gewähr und kann jederzeit eingestellt werden.</p>
+  </section>
+</main>
+<footer><a href="/impressum.html">Impressum &amp; Datenschutz</a> · <a href="/">Startseite</a></footer>
+<script src="/lang.js"></script>
+<script src="/dash.js"></script>
+<script src="/pool/app.js"></script>
+</body>
+</html>

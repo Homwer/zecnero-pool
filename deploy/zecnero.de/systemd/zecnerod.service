@@ -1,0 +1,38 @@
+[Unit]
+Description=Zecnero node (zecnerod)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zecnero
+Group=zecnero
+ExecStart=/usr/local/bin/zecnerod -c /etc/zecnero/zecnerod.toml start
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=120
+LimitNOFILE=65536
+StateDirectory=zecnero
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

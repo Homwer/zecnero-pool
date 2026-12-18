@@ -1,0 +1,9 @@
+# zecnero.de Statusseite (statisch). Kein Zugriffslog (siehe Datenschutz).
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name zecnero.de www.zecnero.de;
+    access_log off;
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 301 https://zecnero.de$request_uri; }
+}

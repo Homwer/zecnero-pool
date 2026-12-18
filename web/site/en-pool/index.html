@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zecnero.de Pool – Zecnero mining pool stats (PPLNS, 0 % fee) · unofficial</title>
+<meta name="description" content="Unofficial PPLNS mining pool for Zecnero (ZMR): paid straight from the coinbase of every block, currently 0 % fee.">
+<link rel="alternate" hreflang="de" href="https://zecnero.de/pool/">
+<link rel="stylesheet" href="/pool/style.css">
+</head>
+<body>
+<header>
+  <nav class="lang" aria-label="Language"><a href="/pool/" hreflang="de" lang="de" data-lang-link>DE</a><strong aria-current="page">EN</strong></nav>
+  <h1><a href="/en/">zecnero.de</a> <span class="thin">Pool</span></h1>
+  <p class="sub">Zecnero (ZMR) mining pool · PPLNS, <strong>0 % fee</strong> · <strong>unofficial</strong> · <a href="/en/#start">Start mining</a></p>
+</header>
+<main>
+  <p class="promo"><strong>Promotion: 0 % pool fee.</strong> So that as many people as possible try the pool, we've dropped the fee until further notice, since 18 Dec 2026 (it was 1 %). The whole miner share of every block goes to the miners. Before we charge a fee again, we'll announce it here well in advance.</p>
+  <p class="note">This pool is <strong>not</strong> part of the Zecnero project. The official project is at <a href="https://zecnero.org" rel="noopener">zecnero.org</a>. The pool pays every block it finds straight from the coinbase to everyone who took part. It has no wallet of its own and never holds coins for you.</p>
+
+  <section>
+    <h2>Pool <span id="badge" class="badge">loading …</span></h2>
+    <div class="grid">
+      <div class="tile"><span class="k">Pool hashrate</span><span class="v" id="hash10">–</span><span class="h" id="hash60"></span></div>
+      <div class="tile"><span class="k">Active miners (10 min)</span><span class="v" id="miners">–</span><span class="h" id="workers"></span></div>
+      <div class="tile"><span class="k">Block height</span><span class="v" id="height">–</span><span class="h" id="algo"></span></div>
+      <div class="tile"><span class="k">Network difficulty</span><span class="v" id="diff">–</span></div>
+      <div class="tile"><span class="k">Last pool block</span><span class="v" id="last">–</span><span class="h" id="last2"></span></div>
+      <div class="tile"><span class="k">Blocks found</span><span class="v" id="found">–</span><span class="h" id="found2"></span></div>
+      <div class="tile"><span class="k">PPLNS window</span><span class="v" id="window">–</span><span class="h" id="window2"></span><span class="h" data-d="window2"></span></div>
+      <div class="tile"><span class="k">Next block pays</span><span class="v" id="next">–</span><span class="h" id="next2"></span></div>
+      <div class="tile"><span class="k">Current round (effort)</span><span class="v" data-d="effort">–</span><span class="h" data-d="effort2"></span></div>
+      <div class="tile"><span class="k">Luck (effort of all blocks)</span><span class="v" data-d="luck">–</span><span class="h" data-d="luck2"></span></div>
+      <div class="tile"><span class="k">Time to a pool block</span><span class="v" data-d="ttb">–</span><span class="h" data-d="ttb2"></span></div>
+      <div class="tile"><span class="k">Expected earnings</span><span class="v" data-d="perkh">–</span><span class="h" data-d="perkh2">per kH/s and day</span></div>
+    </div>
+
+    <div id="chart" class="chart">
+      <div class="chart-head">
+        <h3>Pool hash rate</h3>
+        <div class="seg" role="group" aria-label="Period">
+          <button type="button" data-range="24h" aria-pressed="true">24 h</button><button type="button" data-range="7d" aria-pressed="false">7 days</button><button type="button" data-range="30d" aria-pressed="false">30 days</button>
+        </div>
+      </div>
+      <div class="chart-wrap"><div class="chart-svg"></div><div class="chart-tip" hidden></div></div>
+      <p class="small"><span class="chart-note"></span> · network <span data-d="nethash">–</span></p>
+      <details class="chart-table"><summary>Values as a table</summary><div class="tw"><table><thead><tr><th>Time</th><th class="r">Pool</th><th class="r">Share of network</th><th class="r">Miners</th></tr></thead><tbody></tbody></table></div></details>
+    </div>
+    <p class="small">Fee <span id="fee">0 %</span> · updated <span id="upd">–</span> · refreshed every 30 s. Estimates assume today's hash rate of the pool and the network, and they are averages; single rounds often take much longer or shorter. <strong>Effort</strong> = work since the last pool block ÷ network difficulty; below 100 % is luck.</p>
+  </section>
+
+  <section>
+    <h2>Your stats</h2>
+    <div class="search">
+      <input id="addr" type="text" autocomplete="off" spellcheck="false" placeholder="Your N1… address" aria-label="Payout address">
+      <button id="show" type="button">Show</button>
+    </div>
+    <p id="minererr" class="small err" hidden></p>
+    <div id="miner" hidden>
+      <div class="grid">
+        <div class="tile"><span class="k">Hashrate</span><span class="v" id="m-hash10">–</span><span class="h" id="m-hash60"></span></div>
+        <div class="tile"><span class="k">Share of the window</span><span class="v" id="m-share">–</span></div>
+        <div class="tile"><span class="k">In the next block</span><span class="v" id="m-next">–</span></div>
+        <div class="tile"><span class="k">Credit</span><span class="v" id="m-credit">–</span><span class="h">paid with later blocks</span></div>
+        <div class="tile"><span class="k">Paid out</span><span class="v" id="m-paid">–</span><span class="h" id="m-paid2"></span></div>
+      </div>
+      <div id="m-chart" class="chart">
+        <div class="chart-head"><h3>Your hash rate, 24 h</h3></div>
+        <div class="chart-wrap"><div class="chart-svg"></div><div class="chart-tip" hidden></div></div>
+        <p class="small">From your shares of the last 24 hours, per 30 minutes. The pool keeps no longer per-address values.</p>
+      </div>
+      <h3>Workers</h3>
+      <div class="tw"><table><thead><tr><th>Name</th><th class="r">10 min</th><th class="r">1 h</th><th class="r">Last share</th></tr></thead><tbody id="m-workers"></tbody></table></div>
+      <h3>Payouts</h3>
+      <div class="tw"><table><thead><tr><th>Block (explorer)</th><th>Time</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody id="m-payouts"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Join in</h2>
+    <p class="quick"><strong>Quick start:</strong> one command for Windows, Linux and macOS that downloads, checks and starts the official miner: <a href="/en/#start">Start mining in 1 minute</a>. Enter your address there once and you get ready-made commands.</p>
+    <p>Mine with <a href="https://zecnero.org/mine" rel="noopener">xmrig-zecnero</a> (or another RandomX miner that supports Zecnero) on:</p>
+    <pre id="cmd">./xmrig-zecnero -o zecnero.de:3334 --tls -a rx/zecnero2 -u N1YOURADDRESS.rig1 -p x</pre>
+    <ul>
+      <li><strong>Server:</strong> <code>stratum+ssl://zecnero.de:3334</code> with TLS (xmrig <code>--tls</code> or <code>"tls": true</code>), or <code>stratum+tcp://zecnero.de:3333</code> without TLS. Both IPv4 and IPv6. The certificate is a Let's Encrypt one for zecnero.de. Without <code>--tls-fingerprint</code> xmrig doesn't check it, so TLS then guards against eavesdropping, not against an active attacker. Pinning the fingerprint isn't worth it: it changes with every renewal (every 60 to 90 days).</li>
+      <li><strong>Login:</strong> your own <strong>transparent</strong> address (<code>N1…</code>), optionally with a worker name: <code>N1…ADDRESS.worker</code> (up to 32 characters, <code>A–Z a–z 0–9 _ -</code>). Shielded addresses (<code>nu1…</code>) don't work, because only transparent outputs are allowed in the coinbase.</li>
+      <li><strong>Difficulty:</strong> adjusts itself (about one share every 15 s). For a fixed one use <code>+DIFF</code>, e.g. <code>N1…ADDRESS.worker+50000</code>.</li>
+      <li><strong>Password:</strong> anything.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How the pool pays</h2>
+    <ul>
+      <li><strong>PPLNS:</strong> each block is shared out over the most recent shares whose difficulty adds up to <span id="factor">twice</span> the network difficulty. Your part is the difficulty of your shares in that window. Every share is checked with RandomX.</li>
+      <li><strong>Fee <span id="fee2">0 %</span></strong> of the miner share. The protocol's founder share stays unchanged.</li>
+      <li><strong>Straight from the coinbase:</strong> every block found pays everyone with their own outputs to their address. There's no pool wallet and no later payouts.</li>
+      <li><strong>Maturity:</strong> coinbase outputs can only be spent after <strong>100 blocks</strong>. Then you have to <strong>shield</strong> them in your wallet before you can send them on.</li>
+      <li><strong>Small amounts:</strong> amounts below <span id="minpay">0.001 ZMR</span> (or beyond <span id="maxout">200</span> outputs per block) are kept as <strong>credit</strong> and paid with a later block.</li>
+      <li><strong>If the pool shuts down, open credit is lost.</strong> No money is set aside for it; it only comes from later blocks.</li>
+      <li><strong>Orphaned blocks</strong> (another block sits at their height 10 blocks deep) pay nothing. What they had paid out is booked back as credit. If a block comes back into the chain before it matures, it counts again.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Pool blocks</h2>
+    <div class="tw"><table><thead><tr><th>Height (explorer)</th><th>Time</th><th>Found by</th><th class="r">Miner share</th><th class="r">Outputs</th><th class="r">Effort</th><th>Status</th></tr></thead><tbody id="blocks"><tr><td colspan="7" class="small">loading …</td></tr></tbody></table></div>
+    <p class="small">Each height links to the official <a href="https://explorer.zecnero.org/" rel="noopener">Zecnero explorer</a>. There you see the block's coinbase with every payout, so you can check the split shown here. Orphaned blocks have no link: another block holds their height.</p>
+  </section>
+
+  <section>
+    <p class="small">Not investment advice. Young cryptocurrencies are very risky. The pool runs without any guarantee and may be shut down at any time.</p>
+  </section>
+</main>
+<footer>
+  <p>zecnero.de is run by Async Brain Cube UG (haftungsbeschränkt), Flensburg, Germany.</p>
+  <a href="/impressum.html" hreflang="de">Legal notice / Privacy (German)</a> · <a href="/en/">Home</a>
+</footer>
+<script src="/lang.js"></script>
+<script src="/dash.js"></script>
+<script src="/pool/app.js"></script>
+</body>
+</html>

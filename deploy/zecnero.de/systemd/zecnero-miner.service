@@ -1,0 +1,20 @@
+[Unit]
+Description=xmrig-zecnero solo gegen lokale Bridge
+After=zecnero-bridge.service
+Wants=zecnero-bridge.service
+
+[Service]
+User=miner
+Group=miner
+ExecStart=/usr/local/bin/xmrig-zecnero --config /etc/zecnero/xmrig.json
+Nice=19
+CPUSchedulingPolicy=idle
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

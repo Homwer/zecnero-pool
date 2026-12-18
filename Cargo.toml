@@ -1,0 +1,54 @@
+[package]
+name = "zecnero-bridge"
+version = "0.2.0"
+authors = ["Zecnero developers"]
+license = "MIT OR Apache-2.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Serves Zecnero block templates to RandomX miners as stratum jobs"
+
+[dependencies]
+blake2b_simd = "1"
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+hex = "0.4"
+rand = "0.9"
+# RandomX with the Zecnero Argon2 salt, pinned by revision as zecnerod pins it, so that a build
+# cannot silently lose the salt (specification section 5.4.1). The v2.0.1 binding adds FLAG_V2 and
+# the commitment, the proof of work of rx/zecnero2 from NU2 (specification section 5.4.1).
+randomx-rs = { git = "https://gitlab.com/zecnero/randomx-rs-zecnero.git", rev = "ed081513ecb7e69a4f78ad4fa6cab1cf9ceb8aa1" }
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uint = "0.10"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[lints.rust]
+unsafe_code = "deny"
+non_ascii_idents = "deny"
+missing_docs = "warn"
+nonstandard_style = { level = "warn", priority = -1 }
+future_incompatible = { level = "warn", priority = -1 }
+
+[lints.clippy]
+await_holding_lock = "warn"
+checked_conversions = "warn"
+implicit_saturating_sub = "warn"
+range_minus_one = "warn"
+range_plus_one = "warn"
+unnecessary_cast = "warn"
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+fallible_impl_from = "warn"

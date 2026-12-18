@@ -1,0 +1,27 @@
+[Unit]
+Description=Zecnero PPLNS-Pool (zecnero-pool-bridge), Stratum 3333 und 3334 (TLS) öffentlich, API 127.0.0.1:8091
+After=zecnerod.service
+Requires=zecnerod.service
+
+[Service]
+User=zecnero
+Group=zecnero
+ExecStart=/usr/local/bin/zecnero-pool-bridge -c /etc/zecnero/zecnero-bridge.toml
+Restart=always
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/var/lib/zecnero
+ReadWritePaths=/var/lib/zecnero-pool
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
