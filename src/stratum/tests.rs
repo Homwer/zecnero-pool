@@ -1423,3 +1423,15 @@ async fn a_pool_block_the_node_takes_is_recorded_with_its_distribution() {
     assert_eq!(crate::pool::test_node::calls_of(&calls, "submitblock").len(), 1);
     assert_eq!(ledger.blocks(10).len(), 1);
 }
+
+#[test]
+fn a_miner_of_another_stratum_dialect_is_told_what_to_use() {
+    for method in ["mining.subscribe", "mining.authorize", "mining.submit"] {
+        let answer = unknown_method(method);
+        assert!(answer.starts_with("Unknown method"), "{answer}");
+        assert!(answer.contains("xmrig-zecnero with -a rx/zecnero2"), "{answer}");
+        assert!(!answer.contains("  "), "one line without gaps: {answer}");
+    }
+    assert_eq!(unknown_method("getjob"), "Unknown method");
+    assert_eq!(unknown_method("miningx"), "Unknown method");
+}

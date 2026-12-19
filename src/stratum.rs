@@ -836,6 +836,18 @@ pub async fn read_line_bounded<R: AsyncBufRead + Unpin>(
     Ok(Some(line))
 }
 
+/// The answer to a method the bridge does not have. A `mining.*` method comes
+/// from a miner that speaks the Bitcoin and Zcash stratum dialect, and
+/// "Unknown method" alone does not tell its user what to change.
+fn unknown_method(method: &str) -> &'static str {
+    if method.starts_with("mining.") {
+        "Unknown method: this pool speaks the XMRig stratum dialect (login/job/submit), \
+         not mining.subscribe. Use xmrig-zecnero with -a rx/zecnero2"
+    } else {
+        "Unknown method"
+    }
+}
+
 /// Answers one request, or returns `None` for a notification.
 async fn handle_request(
     line: &str,
@@ -860,7 +872,7 @@ async fn handle_request(
         method => {
             let method = printable(method);
             tracing::warn!(%method, "a miner called a method the bridge does not have");
-            serde_json::to_string(&Response::<()>::error(id, "Unknown method".to_string()))
+            serde_json::to_string(&Response::<()>::error(id, unknown_method(&method).to_string()))
         }
     };
 
