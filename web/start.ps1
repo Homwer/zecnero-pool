@@ -1,8 +1,8 @@
 # zecnero.de - Mitminen im Pool zecnero.de (Windows, PowerShell 5.1 oder neuer)
 # zecnero.de - mine on the pool zecnero.de (Windows, PowerShell 5.1 or later)
 #
-# Inoffiziell: zecnero.de gehoert nicht zum Zecnero-Projekt (https://zecnero.org).
-# Unofficial: zecnero.de is not part of the Zecnero project.
+# Unabhaengiger Pool, nicht vom Zecnero-Projekt (https://zecnero.org) betrieben.
+# Independent pool, not run by the Zecnero project.
 #
 # Aufruf / usage (PowerShell, ohne Administratorrechte / no admin rights needed):
 #   irm https://zecnero.de/start.ps1 | iex
@@ -141,7 +141,7 @@ function Start-ZecneroMiner {
         try { return [bool]((whoami /priv | Out-String) -match 'SeLockMemoryPrivilege') } catch { return $false }
     }
 
-    Say (T ('zecnero.de - Mitminen im Pool ' + $Pool + ' (inoffiziell, PPLNS, 0 % Gebuehr)') ('zecnero.de - mining on the pool ' + $Pool + ' (unofficial, PPLNS, 0 % fee)'))
+    Say (T ('zecnero.de - Mitminen im Pool ' + $Pool + ' (unabhaengiger Pool, PPLNS, 0 % Gebuehr)') ('zecnero.de - mining on the pool ' + $Pool + ' (independent pool, PPLNS, 0 % fee)'))
     Say ''
 
     if (-not [Environment]::Is64BitOperatingSystem) { Fail (T 'Den offiziellen Miner gibt es nur fuer 64-Bit-Windows.' 'The official miner is only available for 64-bit Windows.') }

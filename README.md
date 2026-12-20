@@ -1,13 +1,13 @@
 # zecnero.de pool
 
-Source code, website and operating files of the **unofficial PPLNS mining pool for Zecnero (ZMR)** running at
+Source code, website and operating files of the **independent PPLNS mining pool for Zecnero (ZMR)** running at
 **[zecnero.de](https://zecnero.de)**. Everything that runs there is in this repository, so you can read what the
 pool does with your shares and what the start scripts do on your computer before you run them.
 
 The pool is run by Async Brain Cube UG (haftungsbeschränkt), Germany ([legal notice](https://zecnero.de/impressum.html)).
-It is **not** part of the Zecnero project; the official project is at [zecnero.org](https://zecnero.org).
+It is run independently of the Zecnero project, which is at [zecnero.org](https://zecnero.org).
 
-> **Deutsch:** Quellcode, Webseite und Betriebsdateien des inoffiziellen PPLNS-Pools auf zecnero.de. Alles, was dort
+> **Deutsch:** Quellcode, Webseite und Betriebsdateien des unabhängigen PPLNS-Pools auf zecnero.de. Alles, was dort
 > läuft, steht in diesem Repository: die Pool-Software, die Startskripte und die Server-Konfiguration.
 
 ## How the pool pays

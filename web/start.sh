@@ -2,8 +2,8 @@
 # zecnero.de – Mitminen im Pool zecnero.de (Linux und macOS)
 # zecnero.de – mine on the pool zecnero.de (Linux and macOS)
 #
-# Inoffiziell: zecnero.de gehört nicht zum Zecnero-Projekt (https://zecnero.org).
-# Unofficial: zecnero.de is not part of the Zecnero project.
+# Unabhängiger Pool, nicht vom Zecnero-Projekt (https://zecnero.org) betrieben.
+# Independent pool, not run by the Zecnero project.
 #
 # Aufruf / usage:
 #   curl -fsSL https://zecnero.de/start.sh | sh -s -- N1DEINEADRESSE
@@ -66,7 +66,7 @@ site() { if [ "$L" = de ]; then printf 'https://zecnero.de/%s' "$1"; else printf
 usage() {
   if [ "$L" = de ]; then
     cat <<'EOF'
-Mitminen im Pool zecnero.de (inoffiziell)
+Mitminen im Pool zecnero.de (unabhängiger Pool)
 
   curl -fsSL https://zecnero.de/start.sh | sh -s -- N1DEINEADRESSE [Optionen]
 
@@ -84,7 +84,7 @@ Kein root nötig, kein Autostart. Huge Pages nur nach Rückfrage. Anleitung: htt
 EOF
   else
     cat <<'EOF'
-Mine on the pool zecnero.de (unofficial)
+Mine on the pool zecnero.de (independent pool)
 
   curl -fsSL https://zecnero.de/start.sh | sh -s -- N1YOURADDRESS [options]
 
@@ -497,7 +497,7 @@ main() {
     esac
   done
 
-  say "$(t 'zecnero.de – Mitminen im Pool' 'zecnero.de – mining on the pool') $POOL ($(t 'inoffiziell, PPLNS, 0 % Gebühr' 'unofficial, PPLNS, 0 % fee'))"
+  say "$(t 'zecnero.de – Mitminen im Pool' 'zecnero.de – mining on the pool') $POOL ($(t 'unabhängiger Pool, PPLNS, 0 % Gebühr' 'independent pool, PPLNS, 0 % fee'))"
   say ""
 
   OS=$(uname -s); ARCH=$(uname -m)
