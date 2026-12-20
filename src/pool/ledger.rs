@@ -777,11 +777,17 @@ impl Ledger {
         buckets.into_iter().map(|(t, work)| (t, work as f64 / step as f64)).collect()
     }
 
-    /// The time of the newest share of each worker of `address`, over the last day.
-    pub fn last_shares(&self, address: &str) -> BTreeMap<String, u64> {
+    /// The time of the newest share of each worker of `address`, over the last
+    /// [`KEEP_SECS`].
+    ///
+    /// Older shares are kept while the PPLNS window needs them, so a worker
+    /// that stopped days ago would otherwise stay in a miner's list for as
+    /// long as the window takes to fill.
+    pub fn last_shares(&self, address: &str, now: u64) -> BTreeMap<String, u64> {
         let state = self.state();
+        let cutoff = now.saturating_sub(KEEP_SECS);
         let mut out = BTreeMap::new();
-        for share in state.shares.iter().filter(|s| s.address == address) {
+        for share in state.shares.iter().filter(|s| s.address == address && s.time >= cutoff) {
             let entry = out.entry(share.worker.clone()).or_insert(0);
             *entry = (*entry).max(share.time);
         }
@@ -1288,5 +1294,22 @@ mod tests {
         ledger.record_share(share(1900, "a", 3600), b"sa");
         let points = ledger.address_history("a", 3600, 3600, 1800);
         assert_eq!(points, vec![(0, 1.0), (1800, 2.0)]);
+    }
+
+    #[test]
+    fn a_worker_leaves_the_list_once_its_shares_are_older_than_a_day() {
+        let ledger = Ledger::in_memory().unwrap();
+        let now = 10 * KEEP_SECS;
+        ledger.record_share(share(now - KEEP_SECS - 1, "a", 100), b"sa");   // zu alt
+        ledger.record_share(share(now - 60, "a", 100), b"sa");              // frisch
+        {
+            let mut state = ledger.state();
+            state.shares[0].worker = "alt".to_string();
+            state.shares[1].worker = "neu".to_string();
+        }
+        let names: Vec<_> = ledger.last_shares("a", now).into_keys().collect();
+        assert_eq!(names, vec!["neu".to_string()]);
+        // Die Shares selbst bleiben für das PPLNS-Fenster erhalten.
+        assert_eq!(ledger.window_weights(1000)[0].weight, 200);
     }
 }

@@ -403,7 +403,7 @@ fn miner(pool: &PoolContext, work: Option<&Work>, address: &str, now: u64) -> Va
     let long = ledger.hashrates(now, PERIODS.1);
 
     let workers: Vec<Value> = ledger
-        .last_shares(address)
+        .last_shares(address, now)
         .into_iter()
         .map(|(name, last_share)| {
             let key = (address.to_string(), name);

@@ -1305,8 +1305,8 @@ async fn pool_shares_go_to_the_ledger_at_their_job_s_difficulty() {
 
     let window = window_after(&ledger, 4).await;
     assert_eq!(window.get(&address), Some(&4));
-    assert_eq!(ledger.last_shares(&address).len(), 1);
-    assert!(ledger.last_shares(&address).contains_key("rig"));
+    assert_eq!(ledger.last_shares(&address, crate::pool::session::unix_now()).len(), 1);
+    assert!(ledger.last_shares(&address, crate::pool::session::unix_now()).contains_key("rig"));
 
     // A rejected share is not counted.
     let reply = send(&server, &mut miner, &easy, 2, job_hash(&easy, 2), Some("rx/zecnero")).await;
