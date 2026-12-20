@@ -16,6 +16,8 @@ server {
     add_header Content-Security-Policy "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" always;
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy no-referrer always;
+    # Seiten, CSS und JS: Browser fragen immer nach einer neueren Fassung (304, wenn unverändert).
+    add_header Cache-Control "no-cache" always;
     location = /status.json {
         add_header Cache-Control "no-store";
         add_header Strict-Transport-Security "max-age=31536000" always;
