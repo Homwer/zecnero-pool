@@ -211,7 +211,7 @@ async function loadMiner() {
   }
 }
 
-function show() {
+function show(byHand) {
   const a = $('addr').value.trim();
   const err = $('minererr');
   if (!ADDRESS.test(a)) {
@@ -221,14 +221,20 @@ function show() {
     return;
   }
   address = a;
+  // Mit Adresse steht „Deine Statistik“ ganz oben; nach Eingabe von Hand dorthin springen.
+  const sec = $('mystats'), main = sec && sec.parentElement;
+  if (main && main.firstElementChild !== sec) {
+    main.prepend(sec);
+    if (byHand) window.scrollTo(0, 0);
+  }
   const want = location.pathname + '?addr=' + encodeURIComponent(a);
   if (location.pathname + location.search + location.hash !== want) history.replaceState(null, '', want);
   document.querySelectorAll('a[data-lang-link]').forEach((l) => { l.href = l.getAttribute('href').split(/[?#]/)[0] + '?addr=' + encodeURIComponent(a); });
   loadMiner();
 }
 
-$('show').addEventListener('click', show);
-$('addr').addEventListener('keydown', (e) => { if (e.key === 'Enter') show(); });
+$('show').addEventListener('click', () => show(true));
+$('addr').addEventListener('keydown', (e) => { if (e.key === 'Enter') show(true); });
 // ?addr=N1… (Link von der Startseite), alte Links mit #N1…, sonst die im Browser gemerkte Adresse.
 let start = new URLSearchParams(location.search).get('addr') || '';
 if (!start && location.hash.length > 1) start = decodeURIComponent(location.hash.slice(1));
